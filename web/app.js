@@ -4,7 +4,7 @@
     appName: 'PlayFlimer',
     packageName: 'com.playflimer.app',
     version: '1.0.0',
-    apiBase: '',
+    apiBase: 'https://playflimer-api.vercel.app',
     themeColor: '#0b0f1a',
     accentColor: '#e50914',
   };
