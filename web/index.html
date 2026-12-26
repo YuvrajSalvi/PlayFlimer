@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>PlayFlimer</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" id="brandBtn" aria-label="Home">
+        <span class="brand-mark">▶</span>
+        <span class="brand-text" id="brandName">PlayFlimer</span>
+      </button>
+      <nav class="nav" id="nav">
+        <button class="nav-btn active" data-tab="home">Home</button>
+        <button class="nav-btn" data-tab="movies">Movies</button>
+        <button class="nav-btn" data-tab="tv">TV Series</button>
+        <button class="nav-btn" data-tab="watchlist">Watchlist</button>
+      </nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search movies & series…" autocomplete="off">
+        <div id="suggestions" class="suggestions" hidden></div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <main id="main">
+      <section id="statusBar" class="status-bar" hidden></section>
+
+      <section id="homeView" class="view">
+        <div class="hero" id="hero">
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <span class="pill" id="heroTag">Featured</span>
+            <h1 id="heroTitle">PlayFlimer</h1>
+            <p id="heroMeta"></p>
+            <p id="heroDesc"></p>
+            <div class="hero-actions">
+              <button class="btn primary" id="heroWatch">▶ Watch now</button>
+              <button class="btn ghost" id="heroDetails">More info</button>
+            </div>
+          </div>
+        </div>
+        <div class="section-head"><h2>Trending Movies</h2><button class="link-btn" data-goto="movies">See all →</button></div>
+        <div class="grid" id="homeMovies"></div>
+        <div class="section-head"><h2>Trending Series</h2><button class="link-btn" data-goto="tv">See all →</button></div>
+        <div class="grid" id="homeSeries"></div>
+      </section>
+
+      <section id="moviesView" class="view" hidden>
+        <div class="section-head"><h2>Movies</h2><span class="muted" id="moviesCount"></span></div>
+        <div class="grid" id="moviesGrid"></div>
+        <div class="pager"><button class="btn ghost" id="moviesPrev">← Previous</button><span id="moviesPage">1</span><button class="btn ghost" id="moviesNext">Next →</button></div>
+      </section>
+
+      <section id="tvView" class="view" hidden>
+        <div class="section-head"><h2>TV Series</h2><span class="muted" id="tvCount"></span></div>
+        <div class="grid" id="tvGrid"></div>
+        <div class="pager"><button class="btn ghost" id="tvPrev">← Previous</button><span id="tvPage">1</span><button class="btn ghost" id="tvNext">Next →</button></div>
+      </section>
+
+      <section id="searchView" class="view" hidden>
+        <div class="section-head"><h2 id="searchHeading">Results</h2></div>
+        <div class="grid" id="searchGrid"></div>
+      </section>
+
+      <section id="watchlistView" class="view" hidden>
+        <div class="section-head"><h2>My Watchlist</h2><span class="muted" id="watchlistCount"></span></div>
+        <div class="grid" id="watchlistGrid"></div>
+        <p class="empty" id="watchlistEmpty" hidden>Nothing saved yet. Tap the ♥ on any title to add it here.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footerIdentity">PlayFlimer · com.playflimer.app</span>
+      <span class="muted">Powered by MovieBox API · <button class="inline-btn" id="footerSettings">Settings</button></span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal detail-modal" role="dialog" aria-modal="true">
+      <button class="close-btn" data-close="detailModal">✕</button>
+      <div id="detailBody"><div class="loading">Loading…</div></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="playerModal" hidden>
+    <div class="modal player-modal" role="dialog" aria-modal="true">
+      <button class="close-btn" data-close="playerModal">✕</button>
+      <div class="player-head"><h2 id="playerTitle">Player</h2><span class="muted" id="playerSub"></span></div>
+      <video id="video" controls playsinline></video>
+      <div class="player-tools">
+        <label>Quality <select id="qualitySelect"></select></label>
+        <label>Subtitles <select id="captionSelect"></select></label>
+        <a class="btn ghost small" id="openStream" target="_blank" rel="noopener">Open stream ↗</a>
+      </div>
+      <p class="player-note" id="playerNote"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal settings-modal" role="dialog" aria-modal="true">
+      <button class="close-btn" data-close="settingsModal">✕</button>
+      <h2>Settings</h2>
+      <p class="muted">Any package name is supported — change it here or in <code>config.json</code>, and the app identity updates everywhere.</p>
+      <label>App name<input id="cfgAppName" type="text" placeholder="PlayFlimer"></label>
+      <label>Package name / app ID<input id="cfgPackageName" type="text" placeholder="com.playflimer.app"></label>
+      <label>MovieBox API base URL<input id="cfgApiBase" type="url" placeholder="http://127.0.0.1:8000"></label>
+      <p class="hint">When PlayFlimer's own server (<code>app.py</code>) hosts this page, leave the API base empty to use its built-in proxy. When opened as a standalone page, enter the URL of a running MovieBox API server.</p>
+      <div class="settings-actions">
+        <button class="btn primary" id="saveSettings">Save</button>
+        <button class="btn ghost" id="testApi">Test connection</button>
+      </div>
+      <pre class="test-output" id="testOutput" hidden></pre>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

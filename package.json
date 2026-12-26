@@ -1,0 +1,10 @@
+{
+  "name": "com.playflimer.app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PlayFlimer — streaming web app powered by the MovieBox REST API",
+  "scripts": {
+    "start": "python3 app.py",
+    "set-name": "node scripts/set-package-name.mjs"
+  }
+}
