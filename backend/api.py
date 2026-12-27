@@ -213,7 +213,10 @@ class MovieBoxEngine:
         if self.bearer_token and not force:
             return self.bearer_token
         headers = build_auth_headers("GET", BOOTSTRAP_URL, device_id=self.device_id)
-        resp = self.session.get(BOOTSTRAP_URL, headers=headers, timeout=20)
+        try:
+            resp = self.session.get(BOOTSTRAP_URL, headers=headers, timeout=20)
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=f"Failed to bootstrap MovieBox token: {exc}")
         x_user = resp.headers.get("x-user")
         if not x_user:
             raise HTTPException(status_code=502, detail="Failed to bootstrap MovieBox token")
@@ -323,7 +326,10 @@ class MovieBoxEngine:
                 detail_path = details.get("detail_path", "")
             except Exception:
                 detail_path = ""
-        token = self.bootstrap_token()
+        try:
+            token = self.bootstrap_token()
+        except Exception:
+            token = None
         streams: List[Dict[str, Any]] = []
         seen_urls = set()
 
